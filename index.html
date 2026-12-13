@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator IPK — hitung indeks prestasi semester</title>
+<meta name="description" content="Hitung IPK semester dari SKS dan nilai mata kuliah. Langsung di browser, tanpa akun, data tidak dikirim ke mana pun.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">IPK</span>
+      <span>Kalkulator IPK</span>
+    </a>
+    <a class="top-link" href="https://github.com/SulthonShobrie/kalkulator-ipk" target="_blank" rel="noopener">
+      Kode sumber
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Hitung IPK semester,<br><span>tanpa spreadsheet.</span></h1>
+    <p>Masukkan mata kuliah, SKS, dan nilainya. IPK dihitung langsung di browser kamu —
+      tidak ada akun, tidak ada data yang dikirim ke server.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="judul-tabel">
+    <div class="panel-head">
+      <h2 id="judul-tabel">Mata kuliah</h2>
+      <span class="hint">Tersimpan otomatis di browser ini</span>
+    </div>
+
+    <table class="tabel">
+      <thead>
+        <tr>
+          <th scope="col">Mata kuliah</th>
+          <th scope="col">SKS</th>
+          <th scope="col">Nilai</th>
+          <th scope="col"><span class="sr">Hapus</span></th>
+        </tr>
+      </thead>
+      <tbody id="baris"></tbody>
+    </table>
+
+    <div class="aksi">
+      <button type="button" id="tambah" class="tombol utama">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah mata kuliah
+      </button>
+      <button type="button" id="kosongkan" class="tombol">Kosongkan</button>
+    </div>
+  </section>
+
+  <section class="hasil" aria-live="polite" aria-atomic="true">
+    <div class="ipk">
+      <span class="label">IPK semester</span>
+      <strong id="hasil-ipk">—</strong>
+    </div>
+    <div class="metrik">
+      <span>Total SKS</span>
+      <b id="hasil-sks">0</b>
+    </div>
+    <div class="metrik">
+      <span>Total mutu</span>
+      <b id="hasil-mutu">0</b>
+    </div>
+    <p class="catatan" id="catatan"></p>
+  </section>
+
+  <section class="skala">
+    <h2>Skala nilai yang dipakai</h2>
+    <ul class="skala-daftar">
+      <li><b>A</b><span>4,0</span></li>
+      <li><b>AB</b><span>3,5</span></li>
+      <li><b>B</b><span>3,0</span></li>
+      <li><b>BC</b><span>2,5</span></li>
+      <li><b>C</b><span>2,0</span></li>
+      <li><b>D</b><span>1,0</span></li>
+      <li><b>E</b><span>0</span></li>
+    </ul>
+    <p class="catatan-kecil">Ini skala yang paling umum dipakai kampus di Indonesia. Kalau kampusmu
+      memakai skala lain, ubah angka di <code>assets/logic.js</code> — perhitungannya membaca dari situ.</p>
+  </section>
+
+</main>
+
+<footer class="bawah">
+  <div class="wrap bawah-inner">
+    <span>Dibuat oleh <a href="https://github.com/SulthonShobrie" target="_blank" rel="noopener">Sulthon Shobrie</a></span>
+    <span>Tanpa framework, tanpa pelacak, tanpa server.</span>
+  </div>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
